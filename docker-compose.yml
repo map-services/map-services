@@ -41,7 +41,7 @@ services:
   mapproxy:
     container_name: mapproxy
     restart: unless-stopped
-    image: ghcr.io/mapproxy/mapproxy/mapproxy:8.0.0-alpine-nginx
+    image: ghcr.io/mapproxy/mapproxy/mapproxy:8.1.0-alpine-nginx
     depends_on:
       mapproxy-config-generator:
         condition: service_completed_successfully

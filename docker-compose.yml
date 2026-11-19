@@ -118,6 +118,23 @@ services:
     restart: no
     healthcheck:
       disable: true
+    networks:
+      - hetzner-cloud
+
+  sic-codes-import:
+    container_name: sic_codes_import
+    image: ghcr.io/map-services/company-data-api:latest
+    command:
+      - "import-sic-codes"
+      - "--db=/data/companies_data.db"
+      - "--csv-file=https://assets.publishing.service.gov.uk/media/5a7f8639e5274a2e87db65e1/SIC07_CH_condensed_list_en.csv"
+    volumes:
+      - ./data/company-data:/data/
+    restart: no
+    healthcheck:
+      disable: true
+    networks:
+      - hetzner-cloud
 
   code-point-import:
     container_name: code_point_import
@@ -132,6 +149,8 @@ services:
     restart: no
     healthcheck:
       disable: true
+    networks:
+      - hetzner-cloud
 
   poi-server:
     container_name: poi_server
